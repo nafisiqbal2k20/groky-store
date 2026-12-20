@@ -1,0 +1,6 @@
+{
+  "name": "GROKY",
+  "description": "Think. Create. Execute. Grow. Digital agency project showcase and custom engineering studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

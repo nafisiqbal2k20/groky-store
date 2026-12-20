@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Portfolio project category managed by GROKY admins.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Category display name"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "URL-safe unique category slug"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Short category description"
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Lucide icon identifier"
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Cover image URL or local asset path"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Manual display sort order"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether category is publicly visible"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        }
+      },
+      "required": ["name", "slug", "description", "icon", "coverImage", "sortOrder", "isActive", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Digital showcase project in the GROKY catalog.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Project title"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "URL-safe unique project slug"
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent category document ID"
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 280,
+          "description": "Concise card summary"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 5000,
+          "description": "Full project case study description"
+        },
+        "thumbnail": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Primary thumbnail image URL"
+        },
+        "images": {
+          "type": "array",
+          "description": "Bounded gallery image URLs (max 15)"
+        },
+        "features": {
+          "type": "array",
+          "description": "Bounded list of key project features (max 20)"
+        },
+        "technologies": {
+          "type": "array",
+          "description": "Bounded list of technologies used (max 25)"
+        },
+        "demoUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional external live demo URL"
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Whether project appears in Featured showcase"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether project is published and visible to visitors"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Custom display order integer"
+        },
+        "seoTitle": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Custom SEO title override"
+        },
+        "seoDescription": {
+          "type": "string",
+          "maxLength": 320,
+          "description": "Custom SEO meta description override"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "categoryId",
+        "shortDescription",
+        "description",
+        "thumbnail",
+        "images",
+        "features",
+        "technologies",
+        "demoUrl",
+        "isFeatured",
+        "isActive",
+        "sortOrder",
+        "seoTitle",
+        "seoDescription",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global agency contact, WhatsApp, and social link settings.",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "International WhatsApp number digits"
+        },
+        "homepageProjectLimit": {
+          "type": "number",
+          "description": "Number of featured projects to display on homepage"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Public studio contact email"
+        },
+        "socialLinks": {
+          "type": "object",
+          "description": "Map of social platform URLs"
+        },
+        "interactiveStage": {
+          "type": "object",
+          "description": "Admin-managed Interactive Stage copy, device frame, and live website preview items"
+        }
+      },
+      "required": ["whatsappNumber", "homepageProjectLimit", "email", "socialLinks"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Allowlisted admin UID document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Admin email address"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "super_admin"],
+          "description": "Admin privilege tier"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin was added"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Portfolio categories"
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio projects"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site configuration (primarily settings/site)"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted admin UID allowlist"
+    }
+  }
+}
